@@ -1,4 +1,5 @@
 import { useOnline, useRoomError, useRoster } from '../game/OnlineContext'
+import { isLobbyUid } from '../net/lobby'
 
 /** 連線時右上角顯示房號與房內玩家 */
 export function RoomPanel() {
@@ -16,6 +17,11 @@ export function RoomPanel() {
           <li key={p.uid} data-testid="room-player" data-host={p.host} className={p.me ? 'font-bold' : undefined}>
             {p.name}
             {p.host && <span className="ml-1 rounded bg-amber-400 px-1 text-xs text-stone-900">房主</span>}
+            {isLobbyUid(p.uid) && (
+              <span data-testid="lobby-badge" title="遊戲王大廳帳號" className="ml-1 rounded bg-sky-400 px-1 text-xs text-stone-900">
+                大廳
+              </span>
+            )}
             {p.me && <span className="ml-1 text-xs text-white/70">（你）</span>}
           </li>
         ))}

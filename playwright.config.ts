@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: {
     command: `npx vite --host 127.0.0.1 --port ${PORT} --strictPort`,
     url: `http://127.0.0.1:${PORT}/`,
-    env: { VITE_USE_EMULATOR: 'true' },
+    env: { VITE_USE_EMULATOR: 'true', VITE_LOBBY_ORIGIN: 'http://localhost:8797' },
     reuseExistingServer: false,
     timeout: 60_000,
   },

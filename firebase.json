@@ -2,9 +2,14 @@
   "database": {
     "rules": "database.rules.json"
   },
+  "functions": {
+    "source": "functions",
+    "ignore": ["node_modules", "*.test.js", ".env.local"]
+  },
   "emulators": {
     "auth": { "host": "127.0.0.1", "port": 9199 },
     "database": { "host": "127.0.0.1", "port": 9010 },
+    "functions": { "host": "127.0.0.1", "port": 5001 },
     "ui": { "enabled": false },
     "singleProjectMode": true
   }

@@ -1,0 +1,97 @@
+{
+  "run": "mxc4xwwp",
+  "race": {
+    "code": "XG3X",
+    "n": 1,
+    "entrants": {
+      "E8h2KigUbAQ5BX3v0MDCZVaWg1d5": 0,
+      "lobby-8c0fa619-52e2-4367-9eaf-5986f76f07d1": 1,
+      "lobby-d42b0188-19cb-44da-9df2-d9f0a76f5c88": 2
+    },
+    "progress": {
+      "E8h2KigUbAQ5BX3v0MDCZVaWg1d5": {
+        "cp": 6,
+        "fin": 1796579393814,
+        "n": 1
+      },
+      "lobby-8c0fa619-52e2-4367-9eaf-5986f76f07d1": {
+        "cp": 6,
+        "fin": 1796579388643,
+        "n": 1
+      },
+      "lobby-d42b0188-19cb-44da-9df2-d9f0a76f5c88": {
+        "cp": 6,
+        "fin": 1796579383444,
+        "n": 1
+      }
+    },
+    "results": [
+      "1\t\n大廳阿明\n鋁合金＋通勤輪＋輕齒比＋短龍頭\n\t0:09.0",
+      "2\t\n大廳小花\n鋁合金＋通勤輪＋輕齒比＋短龍頭\n\t0:14.2",
+      "3\t\n訪客小海\n鋁合金＋通勤輪＋輕齒比＋短龍頭\n\t0:19.4"
+    ]
+  },
+  "permissions": {
+    "anonymousRead": {
+      "status": 401,
+      "error": "Permission denied"
+    },
+    "overwriteHostPlayer": {
+      "status": 401,
+      "error": "Permission denied"
+    },
+    "overwriteHostState": {
+      "status": 401,
+      "error": "Permission denied"
+    },
+    "takeHostSlot": {
+      "status": 401,
+      "error": "Permission denied"
+    },
+    "forgeHostProgress": {
+      "status": 401,
+      "error": "Permission denied"
+    },
+    "rewriteMeta": {
+      "status": 401,
+      "error": "Permission denied"
+    },
+    "memberRead": {
+      "status": 200,
+      "error": null
+    },
+    "writeOwnState": {
+      "status": 200,
+      "error": null
+    }
+  },
+  "wrongTickets": {
+    "10-wrong-ticket-other-game": "大廳帳號登入失敗：票證不是給這款遊戲的",
+    "11-wrong-ticket-forged-account": "大廳帳號登入失敗：票證簽章無效",
+    "12-wrong-ticket-garbage": "大廳帳號登入失敗：票證格式錯誤"
+  },
+  "sessionAfterLogout": {
+    "user": null
+  },
+  "uids": {
+    "ming": "lobby-d42b0188-19cb-44da-9df2-d9f0a76f5c88",
+    "hua": "lobby-8c0fa619-52e2-4367-9eaf-5986f76f07d1",
+    "guest": "E8h2KigUbAQ5BX3v0MDCZVaWg1d5",
+    "mallory": "lobby-68523db6-8063-4f1a-bcb9-622a7982515d"
+  },
+  "accounts": {
+    "ming": {
+      "name": "大廳阿明",
+      "email": "ming-mxc4xwwp@example.test"
+    },
+    "hua": {
+      "name": "大廳小花",
+      "email": "hua-mxc4xwwp@example.test"
+    },
+    "mallory": {
+      "name": "大廳試錯",
+      "email": "mallory-mxc4xwwp@example.test"
+    }
+  },
+  "code": "XG3X"
+}

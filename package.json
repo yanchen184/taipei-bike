@@ -11,7 +11,8 @@
     "test": "vitest run",
     "flow:status": "firebase emulators:exec --only auth,database --project demo-taipei-bike \"tsx scripts/flow-status.ts\"",
     "test:emu": "firebase emulators:exec --only auth,database --project demo-taipei-bike \"vitest run --config vitest.emu.config.ts && playwright test\"",
-    "manual:screens": "playwright test --config playwright.manual.config.ts"
+    "test:lobby": "firebase emulators:exec --only auth,database,functions --project demo-taipei-bike \"playwright test --config playwright.lobby.config.ts\"",
+    "manual:screens":"playwright test --config playwright.manual.config.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

@@ -3,7 +3,7 @@
 ## 技術棧
 
 React 19 + TypeScript (strict) + Vite + Tailwind CSS v3。3D 用 three.js + @react-three/fiber + @react-three/drei。
-連線用 Firebase（Auth 匿名登入、Realtime Database）。
+連線用 Firebase（Auth 匿名登入、Realtime Database）。也可以用遊戲王大廳帳號登入：Cloud Function `lobbyLogin` 驗證大廳票證後發 custom token，uid 為 `lobby-<大廳帳號 id>`（見 `docs/lobby-sso.md`）。
 測試：Vitest（`src/sim/`）、Vitest + Firebase Emulator（連線與安全規則）、Playwright（E2E，接 Emulator）。
 部署：GitHub Actions → GitHub Pages。
 

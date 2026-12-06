@@ -1,5 +1,8 @@
 import { useState, type FormEvent } from 'react'
+import type { Account } from '../net/app'
+import { lobbyNickname } from '../net/lobby'
 import { NAME_MAX, NAME_MIN, ROOM_CODE_LENGTH, isValidName } from '../sim/sync'
+import { AccountPanel } from './AccountPanel'
 
 interface TitleProps {
   initialName: string
@@ -14,7 +17,14 @@ export function Title({ initialName, saveWasReset, onStart, onOnline }: TitlePro
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [account, setAccount] = useState<Account | null>(null)
   const valid = isValidName(name)
+
+  const changeAccount = (next: Account | null) => {
+    setAccount(next)
+    const nickname = lobbyNickname(next?.name)
+    if (nickname) setName(nickname)
+  }
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -43,6 +53,7 @@ export function Title({ initialName, saveWasReset, onStart, onOnline }: TitlePro
             舊的存檔無法讀取，已改用新的存檔。
           </p>
         )}
+        <AccountPanel account={account} locked={busy} onAccount={changeAccount} />
         <label className="block space-y-1">
           <span className="text-sm font-medium text-stone-700">暱稱</span>
           <input

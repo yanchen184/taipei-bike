@@ -35,6 +35,10 @@ Review 修正重點（e93aa27）：
 - 3D 畫面加 `isolate`，名牌不再蓋住成績表等介面
 - 已知限制：rules 不驗證 `cps` 是否等於該局賽道的檢查點數（規則算不出賽道），房主寫錯只影響自己的房間
 
+## 遊戲王大廳帳號（2026-12-07）
+
+分支 `yanchen184/taipei-bike-lobby-sso`。標題畫面可用大廳帳號登入，uid = `lobby-<大廳 id>`；本機大廳加 emulator 的完整實測已通過。functions 還沒部署，正式環境還不能用。部署缺口、實測方式與截圖見 `docs/lobby-sso.md`。
+
 ## 接下來的步驟
 
 - 實作 WO9（docs/work-orders/WO9-workshop.md）。待處理的小問題見下方「觀察到、尚未處理」。
@@ -54,6 +58,7 @@ npx vitest run
 npx firebase emulators:exec --only auth,database --project demo-taipei-bike "npx vitest run --config vitest.emu.config.ts"
 npx firebase emulators:exec --only auth,database --project demo-taipei-bike "npx playwright test tests/e2e/race-online.spec.ts --reporter=line"
 npm run flow:status
+npm run test:lobby   # 需要先啟動本機大廳並寫好 functions/.env.local，見 docs/lobby-sso.md
 ```
 
 用 `--reporter=line` 手動跑的結果不會進 `docs/flow-status.md`，要算進狀態表一律跑 `npm run flow:status`。

@@ -5,3 +5,4 @@ export const EMULATOR_PROJECT_ID = 'demo-taipei-bike'
 export const EMULATOR_DATABASE_URL = `https://${EMULATOR_PROJECT_ID}-default-rtdb.firebaseio.com`
 export const AUTH_EMULATOR_URL = `http://${firebaseJson.emulators.auth.host}:${firebaseJson.emulators.auth.port}`
 export const DATABASE_EMULATOR = firebaseJson.emulators.database
+export const FUNCTIONS_EMULATOR = firebaseJson.emulators.functions
