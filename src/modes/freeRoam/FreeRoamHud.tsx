@@ -10,7 +10,7 @@ export function FreeRoamHud() {
   return (
     <>
       {hud.prompt && (
-        <div data-testid="prompt" className="absolute bottom-28 left-1/2 -translate-x-1/2 rounded-lg bg-black/70 px-4 py-2 text-lg text-white">
+        <div data-testid="prompt" className="absolute bottom-[13rem] left-1/2 sm:bottom-28 -translate-x-1/2 rounded-lg bg-black/70 px-4 py-2 text-lg text-white">
           {hud.prompt}
         </div>
       )}
@@ -23,7 +23,7 @@ export function FreeRoamHud() {
         <button
           type="button"
           data-testid="open-shop"
-          className="rounded-xl bg-amber-400 px-4 py-2 font-bold text-stone-900 shadow"
+          className="min-h-11 rounded-xl bg-amber-400 px-4 py-2 font-bold text-stone-900 shadow transition active:scale-[0.97]"
           onClick={() => setShopOpen(true)}
         >
           進入商店
@@ -32,7 +32,7 @@ export function FreeRoamHud() {
           type="button"
           data-testid="summon-bike"
           disabled={!canSummon}
-          className="rounded-xl bg-emerald-500 px-4 py-2 font-bold text-white shadow disabled:cursor-not-allowed disabled:opacity-40"
+          className="min-h-11 rounded-xl bg-emerald-500 px-4 py-2 font-bold text-white shadow disabled:cursor-not-allowed disabled:opacity-40"
           onClick={(e) => {
             engine.action('summonBike')
             e.currentTarget.blur()

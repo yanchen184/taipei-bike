@@ -14,5 +14,5 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["vite.config.ts", "vitest.emu.config.ts", "playwright.config.ts", "playwright.live.config.ts", "playwright.manual.config.ts", "scripts", "tests/emu"]
+  "include": ["vite.config.ts", "vitest.emu.config.ts", "playwright.config.ts", "playwright.live.config.ts", "playwright.manual.config.ts", "scripts", "tests/emu", "worker"]
 }

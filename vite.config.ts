@@ -7,6 +7,6 @@ export default defineConfig({
   base: '/',
   plugins: [react()],
   test: {
-    include: ['src/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'worker/test/**/*.test.ts'],
   },
 })

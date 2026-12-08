@@ -1,0 +1,16 @@
+name = "taipei-bike-api"
+main = "src/worker.ts"
+compatibility_date = "2026-11-01"
+routes = [{ pattern = "bike-api.yanchen.app", custom_domain = true }]
+
+[vars]
+LOBBY_ORIGIN = "https://game.yanchen.app"
+ALLOWED_ORIGINS = "https://bike.yanchen.app"
+
+[[durable_objects.bindings]]
+name = "PLAYERS"
+class_name = "PlayerStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PlayerStore"]

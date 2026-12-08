@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { memo, useEffect, useRef } from 'react'
 import { useEngine } from '../../game/EngineContext'
 import { MAX_RACERS } from '../../sim/race'
 import { CITY_SIZE, ROAD_WIDTH } from '../../sim/city'
@@ -6,7 +6,7 @@ import { checkpointPos, type Course } from '../../sim/course'
 import type { Vec2 } from '../../sim/types'
 import type { RaceController } from './controller'
 import { CHECKPOINT_COLOR, FINISH_COLOR, aiColor } from './palette'
-import { useRaceView } from './useRaceView'
+import { useRaceField } from './useRaceView'
 
 /** 小地圖邊長（px） */
 export const MINIMAP_SIZE = 176
@@ -40,7 +40,8 @@ function setCircle(el: SVGCircleElement | null | undefined, pos: Vec2 | undefine
   el.setAttribute('cy', String(pos.z))
 }
 
-export function Roads() {
+/** 整張路網；不隨比賽狀態變動 */
+export const Roads = memo(function Roads() {
   const roads = useEngine().city.roads
   return (
     <g fill="rgba(255,255,255,0.18)">
@@ -53,10 +54,10 @@ export function Roads() {
       )}
     </g>
   )
-}
+})
 
 /** 路線（騎過的變淡）、終點與下一個檢查點 */
-function Route({ course, cp }: { course: Course; cp: number }) {
+const Route = memo(function Route({ course, cp }: { course: Course; cp: number }) {
   const passed = cp === 0 ? 0 : course.checkpoints[cp - 1]!
   const last = course.checkpoints.length - 1
   const finish = checkpointPos(course, last)
@@ -79,12 +80,15 @@ function Route({ course, cp }: { course: Course; cp: number }) {
       )}
     </g>
   )
-}
+})
 
 /** 比賽中右下角的小地圖：車頭朝上、自己在中央；位置每幀用 ref 更新，不重新 render */
 export function RaceMinimap({ controller }: { controller: RaceController }) {
   const engine = useEngine()
-  const view = useRaceView(controller)
+  const cp = useRaceField(controller, 'cp')
+  const cps = useRaceField(controller, 'cps')
+  const aiCount = useRaceField(controller, 'ais')
+  const n = useRaceField(controller, 'n')
   const course = controller.course()
   const world = useRef<SVGGElement>(null)
   const arrow = useRef<SVGPolygonElement>(null)
@@ -124,7 +128,7 @@ export function RaceMinimap({ controller }: { controller: RaceController }) {
   }, [engine, controller])
 
   if (!course) return null
-  const nextColor = view.cp === view.cps - 1 ? FINISH_COLOR : CHECKPOINT_COLOR
+  const nextColor = cp === cps - 1 ? FINISH_COLOR : CHECKPOINT_COLOR
   return (
     <svg
       data-testid="race-minimap"
@@ -144,7 +148,7 @@ export function RaceMinimap({ controller }: { controller: RaceController }) {
         <g transform={`scale(${SCALE})`}>
           <g ref={world}>
             <Roads />
-            <Route course={course} cp={view.cp} />
+            <Route course={course} cp={cp} />
             {Array.from({ length: MAX_RACERS - 1 }, (_, k) => (
               <circle
                 key={`rival-${k}`}
@@ -157,9 +161,9 @@ export function RaceMinimap({ controller }: { controller: RaceController }) {
                 visibility="hidden"
               />
             ))}
-            {Array.from({ length: view.ais }, (_, k) => (
+            {Array.from({ length: aiCount }, (_, k) => (
               <circle
-                key={`ai-${view.n}-${k}`}
+                key={`ai-${n}-${k}`}
                 ref={(el) => {
                   ais.current[k] = el
                 }}

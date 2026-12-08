@@ -48,7 +48,7 @@ export function SlotPicker({ slot, build, onPick }: { slot: PartSlot; build: Bui
               aria-pressed={selected}
               disabled={!affordable}
               onClick={() => onPick(slot, part.id)}
-              className={`rounded-lg border px-2 py-1.5 text-left text-xs leading-snug transition disabled:cursor-not-allowed disabled:opacity-35 ${
+              className={`min-h-11 rounded-lg border px-2 py-1.5 text-left text-xs leading-snug transition disabled:cursor-not-allowed disabled:opacity-35 ${
                 selected ? 'border-amber-300 bg-amber-400 text-stone-900' : 'border-white/20 bg-white/10 hover:bg-white/20'
               }`}
             >

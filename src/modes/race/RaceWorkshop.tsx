@@ -36,14 +36,14 @@ export function RaceWorkshop({ controller }: { controller: RaceController }) {
           ))}
           <StatBars build={v.build} />
           <div className="flex items-center justify-between gap-3 pt-1">
-            <button type="button" data-testid="race-quit" className="rounded-lg bg-white/10 px-4 py-2 font-bold" onClick={() => controller.leave()}>
+            <button type="button" data-testid="race-quit" className="min-h-11 rounded-lg bg-white/10 px-4 py-2 font-bold" onClick={() => controller.leave()}>
               退出比賽
             </button>
             {v.prepLeft === null ? (
               <button
                 type="button"
                 data-testid="race-go"
-                className="rounded-lg bg-amber-400 px-6 py-2 text-lg font-black text-stone-900 shadow"
+                className="min-h-11 rounded-lg bg-amber-400 px-6 py-2 text-lg font-black text-stone-900 shadow"
                 onClick={() => controller.go()}
               >
                 出發

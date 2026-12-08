@@ -1,7 +1,7 @@
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Suspense, use, type ComponentType, type ReactNode } from 'react'
 import type * as THREE from 'three'
-import { useEngine, useHud } from '../game/EngineContext'
+import { useEngine, useHudField } from '../game/EngineContext'
 import type { Keyboard } from '../game/input'
 import { Atmosphere } from './Atmosphere'
 import { CameraRig } from './CameraRig'
@@ -50,7 +50,7 @@ interface WorldProps {
 }
 
 export function World({ keyboard, ModeScene, onScene }: WorldProps) {
-  const { homeId } = useHud()
+  const homeId = useHudField('homeId')
   return (
     // isolate：名牌的 z-index 只在畫面內比較，不會蓋住介面
     <Canvas className="isolate" camera={{ fov: 60, near: 0.1, far: 1500 }} dpr={[1, 2]} data-testid="world" onCreated={({ scene }) => onScene(scene)}>

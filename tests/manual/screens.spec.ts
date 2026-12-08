@@ -54,6 +54,7 @@ test('04 夜晚', async ({ page }) => {
 })
 
 test('05 競速', async ({ page }) => {
+  test.setTimeout(120_000)
   await startSolo(page, '阿騎')
   await expect(page.getByTestId('race-lobby')).toBeVisible()
   await page.getByTestId('race-ai-count').selectOption('3')

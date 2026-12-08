@@ -2,7 +2,7 @@ import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import type * as THREE from 'three'
-import { useHud } from '../game/EngineContext'
+import { useHudField } from '../game/EngineContext'
 import type { OnlineSession } from '../game/online'
 import { useOnline, useRemotes } from '../game/OnlineContext'
 import { OUTDOOR, blankNetState, canSee, writeInterpolated } from '../sim/sync'
@@ -86,7 +86,7 @@ function RemotePlayer({ online, uid, name, color, labelRoot }: RemotePlayerProps
 export function RemotePlayers() {
   const online = useOnline()
   const remotes = useRemotes(online)
-  const { homeId } = useHud()
+  const homeId = useHudField('homeId')
   const gl = useThree((s) => s.gl)
   // 不指定 portal 時，drei 在畫布事件連上後會把標籤改掛到另一個元素並重建 React root
   const labelRoot = useMemo(() => ({ current: gl.domElement.parentElement! }), [gl])
