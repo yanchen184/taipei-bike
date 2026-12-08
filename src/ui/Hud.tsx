@@ -27,16 +27,16 @@ export function Hud({ racing }: { racing: boolean }) {
       {hud.mode !== 'walk' && (
         <div data-testid="speed" className={`pointer-events-none absolute rounded-xl bg-black/55 px-5 py-3 text-right text-white ${SPEED_POS[riding ? 'riding' : 'free']}`}>
           <span className="text-4xl font-black tabular-nums">{hud.speedKmh}</span>
-          <span className="ml-1 text-sm">km/h</span>
+          <span className="ml-1 text-sm lg:text-base">km/h</span>
         </div>
       )}
       {hud.stamina !== null && (
         <div
           data-testid="stamina"
           data-value={hud.stamina}
-          className={`pointer-events-none absolute w-40 rounded-xl bg-black/55 px-3 py-2 text-white ${STAMINA_POS[riding ? 'riding' : 'free']}`}
+          className={`pointer-events-none absolute w-40 rounded-xl bg-black/55 px-3 py-2 text-white lg:w-44 ${STAMINA_POS[riding ? 'riding' : 'free']}`}
         >
-          <div className="mb-1 flex justify-between text-xs">
+          <div className="mb-1 flex justify-between text-xs lg:text-sm">
             <span>體力</span>
             {hud.spent && <span data-testid="spent" className="font-bold text-red-400">沒力了</span>}
           </div>
@@ -50,7 +50,7 @@ export function Hud({ racing }: { racing: boolean }) {
           摔車了！
         </div>
       )}
-      <div data-testid="controls" className="pointer-events-none absolute hidden sm:block bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/40 px-3 py-1 text-xs text-white/90">
+      <div data-testid="controls" className="pointer-events-none absolute hidden sm:block bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/40 px-3 py-1 text-xs text-white/90 lg:text-sm">
         {riding ? RACE_CONTROLS : hud.mode === 'bike' ? BIKE_CONTROLS : CONTROLS}
       </div>
     </>

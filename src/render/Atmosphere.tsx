@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import * as THREE from 'three'
 import { gameHour, isNight } from '../sim/clock'
 import { useEngine } from '../game/EngineContext'
+import type { GameEngine } from '../game/engine'
 import { SUNRISE, SUNSET, daylight } from './daylight'
 import { setNightGlow } from './materials'
 
@@ -27,6 +28,11 @@ function duskness(hour: number): number {
 function skyColor(hour: number, out: THREE.Color): THREE.Color {
   const light = daylight(hour)
   return out.copy(NIGHT_SKY).lerp(DAY_SKY, Math.min(1, light * 1.6)).lerp(DUSK_SKY, duskness(hour) * 0.6)
+}
+
+/** 目前該畫的天空底色：室內固定夜色，室外依世界時間 */
+export function skyBackground(engine: GameEngine, out = new THREE.Color()): THREE.Color {
+  return engine.state.player.location.kind === 'home' ? out.copy(NIGHT_SKY) : skyColor(gameHour(engine.state.t), out)
 }
 
 /** 依世界時間調整天空、霧、太陽與環境光，並切換夜間發光材質 */
