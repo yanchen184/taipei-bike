@@ -60,7 +60,7 @@ export function RaceHud({ controller }: { controller: RaceController }) {
   return (
     <div data-testid="race-hud">
       <div className="pointer-events-none absolute left-1/2 top-28 flex -translate-x-1/2 flex-col items-center gap-2 sm:top-4">
-        <div className="flex gap-3 whitespace-nowrap rounded-xl bg-black/60 px-4 py-2 text-sm text-white sm:gap-5 sm:px-5 sm:text-base">
+        <div className="flex gap-3 whitespace-nowrap rounded-xl bg-black/60 px-4 py-2 text-sm text-white sm:gap-5 sm:px-5 sm:text-base lg:text-xl">
           <span data-testid="race-cp">
             檢查點 {v.cp} / {v.cps}
           </span>
@@ -82,7 +82,7 @@ export function RaceHud({ controller }: { controller: RaceController }) {
           </div>
         )}
         {(v.draft > 0 || v.catchup > 0) && (
-          <div className="flex gap-2 text-sm font-bold text-white">
+          <div className="flex gap-2 text-sm font-bold text-white lg:text-base">
             {v.draft > 0 && (
               <span data-testid="race-draft" className="rounded-lg bg-sky-600/80 px-3 py-1">
                 破風 {v.draft}%

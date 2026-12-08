@@ -1,9 +1,9 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Suspense, use, type ComponentType, type ReactNode } from 'react'
+import { Suspense, use, useMemo, type ComponentType, type ReactNode } from 'react'
 import type * as THREE from 'three'
 import { useEngine, useHudField } from '../game/EngineContext'
 import type { Keyboard } from '../game/input'
-import { Atmosphere } from './Atmosphere'
+import { Atmosphere, skyBackground } from './Atmosphere'
 import { CameraRig } from './CameraRig'
 import { CityStatic } from './city/CityStatic'
 import { InteriorView } from './InteriorView'
@@ -50,10 +50,13 @@ interface WorldProps {
 }
 
 export function World({ keyboard, ModeScene, onScene }: WorldProps) {
+  const engine = useEngine()
   const homeId = useHudField('homeId')
+  // WebGL 畫出第一幀前，畫布底下先顯示同一個天空色
+  const initialSky = useMemo(() => `#${skyBackground(engine).getHexString()}`, [engine])
   return (
     // isolate：名牌的 z-index 只在畫面內比較，不會蓋住介面
-    <Canvas className="isolate" camera={{ fov: 60, near: 0.1, far: 1500 }} dpr={[1, 2]} data-testid="world" onCreated={({ scene }) => onScene(scene)}>
+    <Canvas className="isolate" camera={{ fov: 60, near: 0.1, far: 1500 }} dpr={[1, 2]} style={{ background: initialSky }} data-testid="world" onCreated={({ scene }) => onScene(scene)}>
       <GameLoop keyboard={keyboard} />
       <Atmosphere />
       <CameraRig />
