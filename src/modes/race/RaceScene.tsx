@@ -1,12 +1,12 @@
 import { useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
+import { memo, useRef } from 'react'
 import type * as THREE from 'three'
 import { BikeModel, BikeRider } from '../../render/BikeModel'
 import { useNearCameraFade } from '../../render/nearFade'
 import { CHECKPOINT_RADIUS, checkpointPos, type Course } from '../../sim/course'
 import type { RaceController } from './controller'
 import { CHECKPOINT_COLOR, FINISH_COLOR, aiColor } from './palette'
-import { useRaceView } from './useRaceView'
+import { useRaceField } from './useRaceView'
 
 const BEAM_HEIGHT = 30
 /** 光柱淡淡的就好：遠處找得到，穿過時不會把整條街染成一片 */
@@ -21,7 +21,7 @@ function arrivalHeading(course: Course, node: number): number {
   return Math.atan2(to.x - from.x, to.z - from.z)
 }
 
-function AiBike({ controller, k }: { controller: RaceController; k: number }) {
+const AiBike = memo(function AiBike({ controller, k }: { controller: RaceController; k: number }) {
   const group = useRef<THREE.Group>(null)
   useFrame(() => {
     const ai = controller.aiRiders()[k]
@@ -39,15 +39,19 @@ function AiBike({ controller, k }: { controller: RaceController; k: number }) {
       <BikeRider color={aiColor(k)} />
     </group>
   )
-}
+})
 
 /** 下一個檢查點的光柱與地面圈（終點為紅色），以及 AI 腳踏車 */
 export function RaceScene({ controller }: { controller: RaceController }) {
-  const view = useRaceView(controller)
+  const cp = useRaceField(controller, 'cp')
+  const cps = useRaceField(controller, 'cps')
+  const finished = useRaceField(controller, 'finished')
+  const ais = useRaceField(controller, 'ais')
+  const n = useRaceField(controller, 'n')
   const course = controller.course()
-  const next = course && !view.finished && view.cp < course.checkpoints.length ? checkpointPos(course, view.cp) : null
-  const color = view.cp === view.cps - 1 ? FINISH_COLOR : CHECKPOINT_COLOR
-  const heading = next && course ? arrivalHeading(course, course.checkpoints[view.cp]!) : 0
+  const next = course && !finished && cp < course.checkpoints.length ? checkpointPos(course, cp) : null
+  const color = cp === cps - 1 ? FINISH_COLOR : CHECKPOINT_COLOR
+  const heading = next && course ? arrivalHeading(course, course.checkpoints[cp]!) : 0
   return (
     <group name="race-scene">
       {next && (
@@ -66,8 +70,8 @@ export function RaceScene({ controller }: { controller: RaceController }) {
           </mesh>
         </group>
       )}
-      {Array.from({ length: view.ais }, (_, k) => (
-        <AiBike key={`${view.n}-${k}`} controller={controller} k={k} />
+      {Array.from({ length: ais }, (_, k) => (
+        <AiBike key={`${n}-${k}`} controller={controller} k={k} />
       ))}
     </group>
   )

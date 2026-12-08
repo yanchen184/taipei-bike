@@ -1,11 +1,11 @@
-import { useEngine, useHud } from '../../game/EngineContext'
+import { useEngine, useHudField } from '../../game/EngineContext'
 import { SIDEWALK_HEIGHT } from '../../render/city/heights'
 
 /** 可拜訪住家的大門標記；拜訪過的變成綠色 */
 export function FreeRoamScene() {
   const engine = useEngine()
-  // 拜訪數變動時 HUD 會通知，讓標記重新上色
-  useHud()
+  // 拜訪數變動時重新上色
+  useHudField('visited')
   const visited = new Set(engine.state.save.visited)
   const homes = engine.city.homes
   return (

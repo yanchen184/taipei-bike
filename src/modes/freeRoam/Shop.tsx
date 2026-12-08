@@ -36,10 +36,10 @@ export function Shop({ onClose }: { onClose: () => void }) {
         ))}
         <StatBars build={draft} />
         <div className="flex justify-end gap-3 pt-1">
-          <button type="button" data-testid="shop-cancel" className="rounded-lg bg-white/10 px-4 py-2 font-bold" onClick={onClose}>
+          <button type="button" data-testid="shop-cancel" className="min-h-11 rounded-lg bg-white/10 px-4 py-2 font-bold" onClick={onClose}>
             取消
           </button>
-          <button type="button" data-testid="shop-equip" className="rounded-lg bg-amber-400 px-6 py-2 text-lg font-black text-stone-900 shadow" onClick={equip}>
+          <button type="button" data-testid="shop-equip" className="min-h-11 rounded-lg bg-amber-400 px-6 py-2 text-lg font-black text-stone-900 shadow" onClick={equip}>
             裝上
           </button>
         </div>

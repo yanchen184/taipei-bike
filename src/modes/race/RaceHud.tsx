@@ -15,7 +15,7 @@ export function formatRaceTime(ms: number): string {
 const TURN_LABEL: Record<TurnKind, string> = { left: '左轉', right: '右轉', straight: '直行', finish: '終點' }
 const TURN_ICON: Record<TurnKind, string> = { left: '↰', right: '↱', straight: '↑', finish: '🏁' }
 
-const BUTTON = 'pointer-events-auto rounded-lg px-4 py-2 font-bold shadow'
+const BUTTON = 'pointer-events-auto min-h-11 rounded-lg px-4 py-2 font-bold shadow transition active:scale-[0.97]'
 
 function Results({ rows, host, controller }: { rows: readonly ResultRow[]; host: boolean; controller: RaceController }) {
   return (
@@ -59,8 +59,8 @@ export function RaceHud({ controller }: { controller: RaceController }) {
   if (v.phase === 'prep') return <RaceWorkshop controller={controller} />
   return (
     <div data-testid="race-hud">
-      <div className="pointer-events-none absolute left-1/2 top-4 flex -translate-x-1/2 flex-col items-center gap-2">
-        <div className="flex gap-5 rounded-xl bg-black/60 px-5 py-2 text-white">
+      <div className="pointer-events-none absolute left-1/2 top-28 flex -translate-x-1/2 flex-col items-center gap-2 sm:top-4">
+        <div className="flex gap-3 whitespace-nowrap rounded-xl bg-black/60 px-4 py-2 text-sm text-white sm:gap-5 sm:px-5 sm:text-base">
           <span data-testid="race-cp">
             檢查點 {v.cp} / {v.cps}
           </span>
@@ -108,7 +108,7 @@ export function RaceHud({ controller }: { controller: RaceController }) {
         </div>
       )}
       {v.phase !== 'over' && (
-        <button type="button" data-testid="race-quit" className={`${BUTTON} absolute bottom-6 left-4 bg-black/60 text-white`} onClick={() => controller.leave()}>
+        <button type="button" data-testid="race-quit" className={`${BUTTON} absolute right-4 top-4 bg-black/60 text-white sm:bottom-6 sm:left-4 sm:right-auto sm:top-auto`} onClick={() => controller.leave()}>
           退出比賽
         </button>
       )}

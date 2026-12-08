@@ -17,7 +17,7 @@ export function RaceLobby({ controller }: { controller: RaceController }) {
   }
 
   return (
-    <div data-testid="race-lobby" className="absolute bottom-10 left-4 w-52 space-y-2 rounded-xl bg-black/60 px-4 py-3 text-white">
+    <div data-testid="race-lobby" className="absolute bottom-6 left-4 w-52 sm:bottom-10 space-y-2 rounded-xl bg-black/60 px-4 py-3 text-white">
       <div className="font-bold">腳踏車競速</div>
       {host ? (
         <>
@@ -25,7 +25,7 @@ export function RaceLobby({ controller }: { controller: RaceController }) {
             AI 數量
             <select
               data-testid="race-ai-count"
-              className="rounded bg-white px-2 py-0.5 text-stone-800"
+              className="min-h-11 rounded bg-white px-2 text-stone-800"
               value={count}
               onChange={(e) => setAi(Number(e.target.value))}
             >
@@ -40,7 +40,7 @@ export function RaceLobby({ controller }: { controller: RaceController }) {
             type="button"
             data-testid="race-start"
             disabled={starting}
-            className="w-full rounded-lg bg-amber-400 py-1.5 font-bold text-stone-900 disabled:opacity-50"
+            className="min-h-11 w-full rounded-lg bg-amber-400 font-bold text-stone-900 disabled:opacity-50"
             onClick={start}
           >
             開始比賽

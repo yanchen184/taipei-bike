@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台北狂騎 標題頁目標稿</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', system-ui, sans-serif; color: #292524; }
+  button, input { font-family: inherit; }
+  main { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; background: linear-gradient(#7dd3fc, #fef3c7); }
+  form { width: 100%; max-width: 384px; padding: 24px; border-radius: 16px; background: rgb(255 255 255 / .9); box-shadow: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1); display: flex; flex-direction: column; gap: 20px; }
+  h1 { font-size: 36px; line-height: 40px; font-weight: 900; letter-spacing: .025em; text-align: center; }
+  .sub { font-size: 16px; line-height: 24px; color: #57534e; text-align: center; }
+  .account { border-radius: 12px; background: rgb(245 245 244 / .8); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .who { font-size: 14px; line-height: 20px; font-weight: 700; }
+  .sync { font-size: 12px; line-height: 16px; color: #78716c; }
+  .ghost { min-height: 44px; padding: 0 12px; border: 1px solid #d6d3d1; border-radius: 8px; background: none; font-size: 14px; font-weight: 500; color: #44403c; }
+  .link { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; color: #0369a1; text-decoration: none; }
+  label span { display: block; font-size: 14px; line-height: 20px; font-weight: 500; color: #44403c; margin-bottom: 4px; }
+  input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #d6d3d1; border-radius: 8px; font-size: 18px; line-height: 28px; }
+  .solo { min-height: 48px; padding: 12px 0; border: 0; border-radius: 8px; background: #fbbf24; font-size: 18px; line-height: 28px; font-weight: 700; color: #1c1917; }
+  .online { border: 0; border-top: 1px solid #e7e5e4; margin: 0; padding: 20px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  h2 { font-size: 18px; line-height: 28px; font-weight: 700; }
+  .hint { font-size: 14px; line-height: 20px; color: #57534e; margin-top: 4px; }
+  .blue { min-height: 44px; border: 0; border-radius: 8px; background: #0ea5e9; color: #fff; font-size: 16px; line-height: 24px; font-weight: 700; }
+  .join { display: flex; gap: 8px; }
+  .join input { flex: 1; min-width: 0; letter-spacing: .1em; }
+  .join .blue { padding: 0 20px; opacity: .5; }
+  @media (min-width: 640px) { main { padding: 24px; } form { padding: 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <form data-pm="card">
+    <h1 data-pm="title">台北狂騎</h1>
+    <p class="sub" data-pm="subtitle">在台北街頭開車、騎車、到別人家坐坐，<span style="display:inline-block">還能和朋友連線比賽</span></p>
+    <section class="account" data-pm="account">
+      <div class="row">
+        <div><p class="who">阿明</p><p class="sync">雲端存檔已同步</p></div>
+        <button type="button" class="ghost" data-pm="logout">登出</button>
+      </div>
+      <a class="link" href="#" data-pm="lobby-home">← 回遊戲王大廳</a>
+    </section>
+    <label><span>暱稱</span><input value="阿明" data-pm="name"></label>
+    <button type="button" class="solo" data-pm="solo">單人開始</button>
+    <fieldset class="online">
+      <div><h2>和朋友連線</h2><p class="hint">建立房間，把 4 碼房號傳給朋友；有房號就輸入後按「加入」。</p></div>
+      <button type="button" class="blue" data-pm="create">建立房間</button>
+      <div class="join"><input placeholder="4 碼房號" data-pm="code"><button type="button" class="blue" data-pm="join">加入</button></div>
+    </fieldset>
+  </form>
+</main>
+</body>
+</html>

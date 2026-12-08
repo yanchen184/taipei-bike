@@ -1,7 +1,8 @@
 import { useHud } from '../game/EngineContext'
 
-/** 比賽騎車時右下角是小地圖，速度表放在它左邊 */
-const MINIMAP_GAP = 'right-[13rem]'
+/** 右下角的速度表與體力條；比賽騎車時右下角是小地圖，寬螢幕放在它左邊，窄螢幕疊在它上面 */
+const SPEED_POS = { free: 'bottom-6 right-6', riding: 'bottom-[13.5rem] right-6 sm:bottom-6 sm:right-[13rem]' }
+const STAMINA_POS = { free: 'bottom-28 right-6', riding: 'bottom-[19rem] right-6 sm:bottom-28 sm:right-[13rem]' }
 
 const MODE_LABEL = { walk: '步行', drive: '開車', bike: '騎車' } as const
 
@@ -24,7 +25,7 @@ export function Hud({ racing }: { racing: boolean }) {
         {!riding && <div data-testid="visited">已拜訪 {hud.visited} 戶</div>}
       </div>
       {hud.mode !== 'walk' && (
-        <div data-testid="speed" className={`pointer-events-none absolute bottom-6 rounded-xl bg-black/55 px-5 py-3 text-right text-white ${riding ? MINIMAP_GAP : 'right-6'}`}>
+        <div data-testid="speed" className={`pointer-events-none absolute rounded-xl bg-black/55 px-5 py-3 text-right text-white ${SPEED_POS[riding ? 'riding' : 'free']}`}>
           <span className="text-4xl font-black tabular-nums">{hud.speedKmh}</span>
           <span className="ml-1 text-sm">km/h</span>
         </div>
@@ -33,7 +34,7 @@ export function Hud({ racing }: { racing: boolean }) {
         <div
           data-testid="stamina"
           data-value={hud.stamina}
-          className={`pointer-events-none absolute bottom-28 w-40 rounded-xl bg-black/55 px-3 py-2 text-white ${riding ? MINIMAP_GAP : 'right-6'}`}
+          className={`pointer-events-none absolute w-40 rounded-xl bg-black/55 px-3 py-2 text-white ${STAMINA_POS[riding ? 'riding' : 'free']}`}
         >
           <div className="mb-1 flex justify-between text-xs">
             <span>體力</span>
@@ -49,7 +50,7 @@ export function Hud({ racing }: { racing: boolean }) {
           摔車了！
         </div>
       )}
-      <div data-testid="controls" className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/40 px-3 py-1 text-xs text-white/90">
+      <div data-testid="controls" className="pointer-events-none absolute hidden sm:block bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/40 px-3 py-1 text-xs text-white/90">
         {riding ? RACE_CONTROLS : hud.mode === 'bike' ? BIKE_CONTROLS : CONTROLS}
       </div>
     </>

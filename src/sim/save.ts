@@ -3,6 +3,8 @@ import { DEFAULT_BUILD, isValidBuild, type Build } from './parts'
 export const SAVE_VERSION = 2
 export const SAVE_KEY = 'taipei-bike-save'
 export const AUTOSAVE_INTERVAL = 10_000
+/** 只有里程變動時，上傳雲端存檔的最短間隔 */
+export const CLOUD_SYNC_INTERVAL = 60_000
 
 export interface SaveData {
   version: number
@@ -81,4 +83,34 @@ export function recordVisit(save: SaveData, homeId: string): SaveData {
 export function shouldSave(prev: SaveData, next: SaveData, lastSavedAt: number, now: number): boolean {
   if (prev.visited !== next.visited || prev.name !== next.name || prev.build !== next.build) return true
   return now - lastSavedAt >= AUTOSAVE_INTERVAL
+}
+
+/** 只接受目前版本的完整存檔，其餘回 null */
+export function parseSave(value: unknown): SaveData | null {
+  if (!isSaveData(value)) return null
+  const { version, name, visited, odometer, build } = value
+  return { version, name, visited: [...new Set(visited)], odometer, build: { ...build } }
+}
+
+function sameParts(a: Build, b: Build): boolean {
+  return (Object.keys(a) as (keyof Build)[]).every((slot) => a[slot] === b[slot])
+}
+
+/**
+ * 雲端與本機存檔合併：拜訪紀錄取聯集（印章不會少）、里程取較大值、組裝與暱稱採 incoming。
+ * 結果與 base 相同時回傳 base 本身。
+ */
+export function mergeSaves(base: SaveData, incoming: SaveData): SaveData {
+  const added = incoming.visited.filter((id) => !base.visited.includes(id))
+  const odometer = Math.max(base.odometer, incoming.odometer)
+  const sameBuild = sameParts(base.build, incoming.build)
+  if (added.length === 0 && odometer === base.odometer && sameBuild && base.name === incoming.name) return base
+  return { version: SAVE_VERSION, name: incoming.name, visited: [...base.visited, ...added], odometer, build: { ...incoming.build } }
+}
+
+/** 有新的拜訪紀錄或組裝變了就立刻上傳；只有里程變動時距上次上傳滿 60 秒才上傳；沒變動不上傳 */
+export function shouldUpload(uploaded: SaveData, next: SaveData, lastUploadAt: number, now: number): boolean {
+  if (next.visited.some((id) => !uploaded.visited.includes(id))) return true
+  if (!sameParts(uploaded.build, next.build)) return true
+  return next.odometer !== uploaded.odometer && now - lastUploadAt >= CLOUD_SYNC_INTERVAL
 }

@@ -13,3 +13,9 @@ export function useHud(): HudSnapshot {
   const engine = useEngine()
   return useSyncExternalStore(engine.subscribe, engine.getHud)
 }
+
+/** 只訂閱 HUD 的一個欄位：其他欄位（例如每幀變的速度）變動時不重新 render */
+export function useHudField<K extends keyof HudSnapshot>(key: K): HudSnapshot[K] {
+  const engine = useEngine()
+  return useSyncExternalStore(engine.subscribe, () => engine.getHud()[key])
+}

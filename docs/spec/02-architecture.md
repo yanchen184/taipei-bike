@@ -311,3 +311,52 @@ taipeiBike/rooms/{code}/race/
 ### 已知限制（Phase 2）
 
 位置與通過檢查點都由客戶端自己判定，規則只保證「依序、不早於開跑、完成時間是伺服器時間」。改過的客戶端仍可以瞬移通過檢查點；本遊戲是朋友間連線，不做伺服器端驗證。
+
+## Phase 3：大廳帳號與雲端存檔
+
+規則見 [00-rules.md](00-rules.md) §13，節點見 [01-flow.md](01-flow.md) 的 L 與 S3。
+
+### 資料流
+
+```
+標題畫面 ─ 大廳 SDK（game.yanchen.app）取得一次性票證
+   └─ CloudSync ── Authorization: Bearer <票證> ──▶ bike-api.yanchen.app（Cloudflare Worker）
+                                                     ├─ 驗 Origin、驗票（大廳 JWKS）
+                                                     └─ PlayerStore（每個大廳帳號一個 Durable Object）
+```
+
+### 模組
+
+```
+src/
+  net/lobby.ts        大廳 id、預設網址、大廳名稱轉暱稱、錯誤訊息、逾時
+  net/lobbySdk.ts     載入大廳 SDK、取票證
+  net/cloudSave.ts    createCloudApi（GET /api/me、PUT /api/save）、CloudSync、syncedStorage
+  ui/useLobbyAccount.ts  標題畫面的帳號狀態：checking → guest／user（含 CloudSync）
+  ui/AccountPanel.tsx    登入／登出與帳號名稱
+  ui/CloudBanner.tsx     雲端同步失敗時的提示
+  sim/save.ts         mergeSaves、shouldUpload（前端與 Worker 共用）
+worker/
+  src/lobbyTicket.ts  驗票：issuer = LOBBY_ORIGIN、aud = 'taipei-bike'，JWKS 快取
+  src/api.ts          createApp（CORS、驗票）、handleAccountRequest（存檔）
+  src/worker.ts       入口、PlayerStore
+```
+
+### 存檔 API
+
+| 方法 | 路徑 | 回應 |
+|---|---|---|
+| GET | `/api/me` | `{ player: { id, name }, save }`，沒有雲端存檔時 `save` 是 `null` |
+| PUT | `/api/save` | 內容 `{ save }`，與雲端合併後回 `{ player, save }` |
+
+- 沒帶 `Origin`（非瀏覽器）照常驗票；帶了但不在 `ALLOWED_ORIGINS` 回 403。
+- 缺票證或票證無效回 401；票證只能用一次，同一張票證第二次回 401。
+- 請求內容上限 16 KB，拜訪紀錄上限 500；存檔暱稱一律用大廳名稱。
+- 同一帳號的請求由該帳號的 Durable Object 依序處理。
+
+### 前端同步
+
+- 登入後 `CloudSync.login(本機存檔)`：本機沒有存檔時用雲端的；兩邊都有時 `mergeSaves` 後上傳一次。
+- 引擎的 storage 換成 `syncedStorage`：每次寫存檔都交給 `CloudSync.offer`，由 `shouldUpload` 決定是否上傳（新印章、換組裝立刻；其他最多每 60 秒），同時只有一個上傳在跑。
+- 同步期間標題畫面的開始鍵停用，避免引擎讀到合併前的存檔。
+- 上傳失敗時狀態變 `error`，畫面顯示 `CloudBanner`，遊戲照常進行。
