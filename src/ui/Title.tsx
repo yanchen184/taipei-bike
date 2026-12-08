@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { lobbyNickname } from '../net/lobby'
 import { NAME_MAX, NAME_MIN, ROOM_CODE_LENGTH, isValidName } from '../sim/sync'
 import { AccountPanel } from './AccountPanel'
@@ -15,6 +15,7 @@ interface TitleProps {
 
 export function Title({ initialName, saveWasReset, account, onStart, onOnline }: TitleProps) {
   const [name, setName] = useState(initialName)
+  const edited = useRef(false)
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -24,9 +25,10 @@ export function Title({ initialName, saveWasReset, account, onStart, onOnline }:
   const waiting = account.kind === 'checking' || (account.kind === 'user' && account.syncing)
   const blocked = !valid || busy || waiting
 
+  /** 大廳名稱只在存檔沒有暱稱、玩家也還沒輸入時帶入 */
   useEffect(() => {
-    if (lobbyName) setName(lobbyName)
-  }, [lobbyName])
+    if (lobbyName && !edited.current && !initialName.trim()) setName(lobbyName)
+  }, [lobbyName, initialName])
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -61,7 +63,10 @@ export function Title({ initialName, saveWasReset, account, onStart, onOnline }:
           <input
             data-testid="name-input"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              edited.current = true
+              setName(e.target.value)
+            }}
             maxLength={NAME_MAX * 2}
             autoFocus
             className="min-h-11 w-full rounded-lg border border-stone-300 px-3 py-2 text-lg outline-none focus:border-sky-500"
