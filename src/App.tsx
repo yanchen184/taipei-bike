@@ -22,6 +22,7 @@ import { Hud } from './ui/Hud'
 import { RoomPanel } from './ui/RoomPanel'
 import { SceneErrorBoundary } from './ui/SceneErrorBoundary'
 import { StampBook } from './ui/StampBook'
+import { TouchControls } from './ui/TouchControls'
 import { Title } from './ui/Title'
 import { useLobbyAccount } from './ui/useLobbyAccount'
 
@@ -66,6 +67,7 @@ function Game({ engine, online, cloud }: Session) {
           <SceneErrorBoundary>
             <World keyboard={keyboard} ModeScene={mode.Scene} onScene={setScene} />
           </SceneErrorBoundary>
+          <TouchControls keyboard={keyboard} racing={mode !== freeRoam} />
           <Hud racing={mode !== freeRoam} />
           <RoomPanel />
           <mode.Hud />

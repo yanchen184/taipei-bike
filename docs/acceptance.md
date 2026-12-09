@@ -10,7 +10,7 @@
 | 1 | 邏輯：規則書 §1–§13 每一條都有對應的規則矩陣測試（分支、結算、邊界），flow-status 全部 ✅（S 節點除外，S 只在線上跑） | `npm run flow:status`；下方「規則矩陣」 | ✅ 0 ❌，S 節點以線上測試補驗 |
 | 2 | 玩法：無頭 AI 自我對戰的代理指標落在通過區間（完賽率、名次差距、摔車、卡住移回）；操控手感數值落在區間；FPS 桌機與手機都在區間 | Q1、Q2、Q3 測試；下方「玩法代理指標」 | ✅ 見「玩法代理指標」 |
 | 3 | UIUX：1440 與 390 各跑完整一輪（大廳登入 → 開始 → 成績 → 再來一局／回到城市），逐張截圖檢查層級、觸控目標 ≥ 44 px、回饋與動畫、載入與錯誤狀態、遮擋與溢出；有 /pixel-match 目標圖與對齊截圖 | 截圖與評語列在 PR | ✅ 見「UIUX 整輪截圖」「Pixel-match」 |
-| 4 | 上線：合併、部署後，從 https://game.yanchen.app 用既有帳號登入走一輪（S3-2），存檔 API 未帶票證回 401、外來來源回 403（S3-1） | `tests/live/lobby.spec.ts`、curl | ✅ main `f337ea3` 線上 7/7 通過；curl 401／403／204 |
+| 4 | 上線：合併、部署後，從 https://game.yanchen.app 用既有帳號登入走一輪（S3-2），存檔 API 未帶票證回 401、外來來源回 403（S3-1） | `tests/live/lobby.spec.ts`、curl | ✅ main `f337ea3` 線上 7/7 通過；curl 401／403／204。2026-12-09 舊帳號檔已不存在，重新註冊 a／b 測試帳號後 S3 線上 2/2 再通過 |
 
 ## 層次
 
@@ -103,10 +103,30 @@ Codex 產圖這輪不能用（用量上限），目標稿改用手寫 HTML：[te
 | 390 | 11/11 ✅ | y ±2 px、卡片高 +4 px | [diff-390-title.md](images/pixel-match/diff-390-title.md) | [compare-390-title.png](images/pixel-match/compare-390-title.png) |
 | 1440 | 11/11 ✅ | y ±2 px、卡片高 +4 px | [diff-1440-title.md](images/pixel-match/diff-1440-title.md) | [compare-1440-title.png](images/pixel-match/compare-1440-title.png) |
 
+## 手機觸控（D8，2026-12-09）
+
+規則書 §7「觸控」。觸控裝置（`pointer: coarse`）才顯示；桌機沒有。
+
+| 項目 | 做法 | 驗證 |
+|---|---|---|
+| 搖桿 | 左半邊下方 60% 任一處按下，搖桿出現在手指下；半徑 56 px、死區 15%、步行推到 90% 以上跑步 | D8-1（單元）、D8-4（Pixel 5 + CDP 真觸控事件，角色移動 > 1 m） |
+| 與鍵盤並存 | 觸控與按鍵的軸相加後限制在 -1..1；失去焦點一起清掉 | D8-2 |
+| 動作按鈕 | 右側一欄 56 px 圓鈕（≥ 44 px），依狀態換一組；按下即觸發、`active:scale-95` 回饋；手煞車按住生效 | D8-3、D8-5（互動上車、喇叭計數 +1、下車、騎車後換成召喚） |
+
+截圖（393×851，Pixel 5）：[步行搖桿](images/touch/393-walk-stick.png)、[開車](images/touch/393-drive.png)、[騎車](images/touch/393-bike.png)。按鈕在右側 5.5rem 起往下排，不蓋左上狀態卡、左下比賽面板與右下速度。
+
+## 回報的問題：第一場比賽計時 95 秒
+
+線上（main `c5d5a4c`）用三種情境重現：剛進遊戲直接開賽、在城市逛 2 分鐘後開賽、整備站停 60 秒再出發。三場的計時都從倒數結束起算，與實際經過時間一致，沒有重現。計時取 `(自己完成時間 ?? 現在) − 開跑時間`，開跑時間由整備結束（`meta.ready`）決定，邏輯沒有改。
+
+## OpenSpec
+
+`openspec/specs/` 13 個能力（city、characters-vehicles、homes、save、modes、multiplayer、controls、race-start、race-riding、race-ai、race-finish、workshop、lobby-cloud-save），各對應規則書 §1–§13。`OPENSPEC_TELEMETRY=0 npx -y @fission-ai/openspec@2.1.0 validate --specs --strict` 13/13 通過。
+
 ## 未做
 
 | 項目 | 原因 |
 |---|---|
-| 手機觸控操作 | 遊戲只吃鍵盤；390 寬的版面已對齊，但手機上沒有虛擬搖桿就無法騎車。加不加、加什麼樣的控制是玩法決定，留給尊上 |
+| 新的 pixel-match 目標稿（觸控按鈕、比賽 HUD） | 目標稿要用 Codex 產圖，12/14 前不能用；觸控版面先以 E2E 截圖人工檢查 |
 | L5 人工凍結的重播 | 需要尊上親自玩一場並認可「這場手感對」再凍結；本輪沒有這個輸入 |
 | 深連結回到比賽、卡牌圖、棄石按鈕 | 從其他遊戲的清單抄來的項目，台北狂騎沒有這些功能，不適用 |
